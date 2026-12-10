@@ -1,2 +1,1 @@
-
-@theme "/home/signedsnow0/.local/share/rofi/themes/spotlight-dark.rasi"
+@import "themes/marathon.rasi"

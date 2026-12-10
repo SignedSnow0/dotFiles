@@ -3,7 +3,7 @@ Description=Run wallpaper changer
 
 [Timer]
 OnBootSec=1min
-OnUnitActiveSec=10min
+OnUnitActiveSec=30min
 
 [Install]
 WantedBy=timers.target

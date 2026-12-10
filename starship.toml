@@ -1,3 +1,5 @@
+palette = "marathon"
+
 [aws]
 symbol = "  "
 
@@ -188,3 +190,13 @@ symbol = " "
 
 [gradle]
 symbol = " "
+
+[palettes.marathon]
+black = "#0b0b0b"
+red = "#ff5f5f"
+green = "#8aff9e"
+yellow = "#c9c9c9"
+blue = "#8c8c8c"
+purple = "#8c8c8c"
+cyan = "#e8e8e8"
+white = "#e8e8e8"

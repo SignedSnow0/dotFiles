@@ -1,5 +1,3 @@
-local lspconfig = require("lspconfig")
-local mason_lspconfig = require("mason-lspconfig")
 local cmp_nvim_lsp = require("cmp_nvim_lsp")
 local keymap = vim.keymap
 
@@ -36,41 +34,51 @@ vim.api.nvim_create_autocmd("LspAttach", {
 		keymap.set("n", "<leader>d", vim.diagnostic.open_float, opts)
 
 		opts.desc = "Go to previous diagnostic"
-		keymap.set("n", "<leader>pd", vim.diagnostic.goto_prev, opts)
+		keymap.set("n", "<leader>pd", function()
+			vim.diagnostic.jump({ count = -1 })
+		end, opts)
 
 		opts.desc = "Go to next diagnostics"
-		keymap.set("n", "<leader>nd", vim.diagnostic.goto_next, opts)
+		keymap.set("n", "<leader>nd", function()
+			vim.diagnostic.jump({ count = 1 })
+		end, opts)
 
 		opts.desc = "Show documentation"
 		keymap.set("n", "<leader>dc", vim.lsp.buf.hover, opts)
 
 		opts.desc = "Restart LSP"
-		keymap.set("n", "<leader>rs", ":LspRestart<CR>", opts)
+		keymap.set("n", "<leader>rs", "<cmd>lsp restart<CR>", opts)
 	end,
 })
 
 local capabilities = cmp_nvim_lsp.default_capabilities()
 
-mason_lspconfig.setup({
-	function(server_name)
-		lspconfig[server_name].setup({
-			capabilities = capabilities,
-		})
-	end,
-	--Custom configs below
-	["lua_ls"] = function()
-		lspconfig["lua_ls"].setup({
-			capabilities = capabilities,
-			settings = {
-				Lua = {
-					diagnostics = {
-						globals = { "vim" },
-					},
-					completion = {
-						callSnippet = "Replace",
-					},
-				},
+vim.lsp.config("*", {
+	capabilities = capabilities,
+})
+
+vim.lsp.config("lua_ls", {
+	settings = {
+		Lua = {
+			diagnostics = {
+				globals = { "vim" },
 			},
-		})
+			completion = {
+				callSnippet = "Replace",
+			},
+		},
+	},
+})
+
+-- Enable wgsl for a single file with no project
+vim.lsp.config("wgsl_analyzer", {
+	root_dir = function(bufnr, on_dir)
+		local name = vim.api.nvim_buf_get_name(bufnr)
+		local root = vim.fs.root(name, { ".git", "Cargo.toml" })
+		on_dir(root or vim.fn.getcwd())
 	end,
 })
+
+vim.lsp.enable({ "lua_ls", "wgsl_analyzer" })
+
+require("lsp-file-operations").setup()

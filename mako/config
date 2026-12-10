@@ -1,0 +1,20 @@
+max-visible=5
+width=380
+height=150
+margin=10
+padding=15
+border-size=1
+border-radius=16
+border-color=#2a2a2a
+background-color=#0d0d0d
+text-color=#e8e8e8
+font=FiraCode Nerd Font 10
+progress-color=over #1e1e1e
+default-timeout=8000
+anchor=top-right
+layer=overlay
+
+[urgency=critical]
+border-color=#ff5f5f
+background-color=#141414
+default-timeout=0

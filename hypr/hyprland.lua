@@ -23,8 +23,8 @@ hl.monitor({
 
 hl.monitor({
 	output = "HDMI-A-1",
-	mode = "1920x1980@60",
-	position = "-1920x0",
+	mode = "preferred",
+	position = "auto",
 	scale = "1",
 })
 
@@ -51,15 +51,22 @@ local screenshot = "flameshot gui"
 -- hl.on("hyprland.start", function ()
 --   hl.exec_cmd(terminal)
 --   hl.exec_cmd("nm-applet")
---   hl.exec_cmd("waybar & hyprpaper & firefox")
+--   hl.exec_cmd("quickshell & hyprpaper & firefox")
 -- end)
 
 hl.on("hyprland.start", function()
 	hl.exec_cmd("awww-daemon")
 	hl.exec_cmd("hypridle")
-	hl.exec_cmd("waybar")
+	-- Quickshell loads ~/.config/quickshell/shell.qml (linked by install.sh).
+	hl.exec_cmd("quickshell")
 	hl.exec_cmd("systemctl --user start hyprpolkitagent")
+	-- Hyprland does not process ~/.config/autostart, so start 1Password's
+	-- systemd-generated autostart unit explicitly.
+	hl.exec_cmd("systemctl --user start app-com.onepassword.OnePassword@autostart.service")
 	hl.exec_cmd("udiskie")
+	-- Install mako for desktop notifications; the guard keeps startup quiet
+	-- if it is not installed yet.
+	hl.exec_cmd("command -v mako >/dev/null 2>&1 && mako")
 end)
 -------------------------------
 ---- ENVIRONMENT VARIABLES ----
@@ -113,11 +120,11 @@ hl.config({
 		gaps_in = 5,
 		gaps_out = 10,
 
-		border_size = 0,
+		border_size = 2,
 
 		col = {
-			active_border = { colors = { "rgba(33ccffee)", "rgba(00ff99ee)" }, angle = 45 },
-			inactive_border = "rgba(595959aa)",
+			active_border = "rgba(8aff9ecc)",
+			inactive_border = "rgba(2a2a2aff)",
 		},
 
 		-- Set to true to enable resizing windows by clicking and dragging on borders and gaps
@@ -130,7 +137,7 @@ hl.config({
 	},
 
 	decoration = {
-		rounding = 10,
+		rounding = 12,
 		rounding_power = 2,
 
 		-- Change transparency of focused and unfocused windows
@@ -141,7 +148,7 @@ hl.config({
 			enabled = true,
 			range = 4,
 			render_power = 3,
-			color = 0xee1a1a1a,
+			color = 0xee000000,
 		},
 
 		blur = {
@@ -268,13 +275,6 @@ hl.gesture({
 	action = "workspace",
 })
 
--- Example per-device config
--- See https://wiki.hypr.land/Configuring/Advanced-and-Cool/Devices/ for more
-hl.device({
-	name = "epic-mouse-v1",
-	sensitivity = -0.5,
-})
-
 hl.config({
 	ecosystem = {
 		no_update_news = true,
@@ -293,10 +293,8 @@ hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd(screenshot))
 hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd(terminal))
 local closeWindowBind = hl.bind(mainMod .. " + C", hl.dsp.window.close())
 -- closeWindowBind:set_enabled(false)
-hl.bind(
-	mainMod .. " + M",
-	hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'")
-)
+hl.bind(mainMod .. " + M", hl.dsp.exit())
+hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("hyprlock"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))

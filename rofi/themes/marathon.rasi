@@ -1,0 +1,134 @@
+/* Marathon Mono for rofi — grayscale with phosphor green selection */
+
+* {
+    font:   "FiraCode Nerd Font 10";
+
+    bg0:    #0d0d0de6;  /* window */
+    bg1:    #1e1e1e;    /* hover / message */
+    bg2:    #8aff9e;    /* accent */
+
+    fg0:    #e8e8e8;    /* text */
+    fg1:    #0b0b0b;    /* text on accent */
+    fg2:    #555555;    /* placeholder */
+
+    /* Override rofi's built-in solarized variables; otherwise the default
+       theme's more specific `element normal.normal` rule wins and paints
+       every row cream. */
+    foreground:                 @fg0;
+    background:                 @bg0;
+    normal-background:          transparent;
+    normal-foreground:          @fg0;
+    alternate-normal-background: transparent;
+    alternate-normal-foreground: @fg0;
+    selected-normal-background: @bg2;
+    selected-normal-foreground: @fg1;
+    active-background:          @bg1;
+    active-foreground:          @fg0;
+    urgent-background:          #141414;
+    urgent-foreground:          #ff5f5f;
+    alternate-urgent-background: #141414;
+    alternate-urgent-foreground: #ff5f5f;
+    selected-urgent-background: #ff5f5f;
+    selected-urgent-foreground: @fg1;
+    alternate-active-background: @bg1;
+    alternate-active-foreground: @fg0;
+    selected-active-background: @bg2;
+    selected-active-foreground: @fg1;
+    red:                        #ff5f5f;
+    blue:                       @bg2;
+    lightbg:                    @bg1;
+    lightfg:                    @bg2;
+
+    background-color:   transparent;
+    text-color:         @fg0;
+
+    margin:     0;
+    padding:    0;
+    spacing:    0;
+}
+
+window {
+    background-color:   @bg0;
+
+    location:       center;
+    width:          640;
+    border:         1px;
+    border-color:   #2a2a2a;
+    border-radius:  16;
+}
+
+inputbar {
+    font:       "FiraCode Nerd Font 14";
+    padding:    10px;
+    spacing:    10px;
+    text-color: @fg0;
+    children:   [ icon-search, entry ];
+}
+
+icon-search {
+    expand:     false;
+    filename:   "search";
+    size: 20px;
+}
+
+icon-search, entry, element-icon, element-text {
+    vertical-align: 0.5;
+}
+
+entry {
+    font:   inherit;
+    text-color: @fg0;
+
+    placeholder         : "Search";
+    placeholder-color   : @fg2;
+}
+
+message {
+    border:             1px 0 0;
+    border-color:       #2a2a2a;
+    background-color:   @bg1;
+    text-color:         @fg0;
+}
+
+textbox {
+    padding:    6px 16px;
+    text-color: @fg0;
+}
+
+listview {
+    lines:      10;
+    columns:    1;
+
+    fixed-height:   false;
+    border:         1px 0 0;
+    border-color:   #2a2a2a;
+}
+
+element {
+    padding:            8px 16px;
+    spacing:            16px;
+    text-color:         @fg0;
+    background-color:   transparent;
+}
+
+element normal active {
+    text-color: @bg2;
+}
+
+element alternate active {
+    text-color: @bg2;
+}
+
+element selected normal, element selected active {
+    background-color:   @bg2;
+    text-color:         @fg1;
+    border-radius:      999;
+}
+
+element-icon {
+    size:   1em;
+}
+
+element-text {
+    text-color: inherit;
+}

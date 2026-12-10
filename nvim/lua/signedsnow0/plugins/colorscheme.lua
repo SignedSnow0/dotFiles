@@ -1,1 +1,3 @@
-vim.cmd.colorscheme("vague")
+require("rose-pine").setup({})
+
+vim.cmd.colorscheme("rose-pine")
